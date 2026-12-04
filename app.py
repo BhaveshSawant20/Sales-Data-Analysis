@@ -25,51 +25,98 @@ st.set_page_config(
 # 2. CUSTOM CSS
 # ==========================================================
 
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
+/* GLOBAL */
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
 }
 
 .stApp {
-    background: #F4F6FA;
+    background: #F3F5F9;
     color: #172033;
 }
 
+/* MAIN CONTENT */
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* GLOBAL TEXT CONTRAST */
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown span,
+.stMarkdown label {
+    color: #263449;
+}
+
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: #526178 !important;
+}
+
+small {
+    color: #526178;
+}
+
+/* SIDEBAR */
 [data-testid="stSidebar"] {
     background: #111827;
     border-right: 1px solid #263247;
 }
 
 [data-testid="stSidebar"] * {
-    color: #E5E7EB;
+    color: #F1F5F9;
+}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #CBD5E1;
 }
 
 [data-testid="stSidebar"] .stRadio label {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] label {
+    color: #F1F5F9 !important;
+    font-weight: 600;
+}
+
+[data-testid="stSidebar"] input {
+    color: #111827 !important;
+}
+
+[data-testid="stSidebar"] [data-baseweb="select"] {
+    background: #FFFFFF;
+    border-radius: 8px;
+}
+
+/* BRAND */
 .brand {
     font-size: 27px;
     font-weight: 800;
     letter-spacing: -1px;
-    color: white;
+    color: #FFFFFF;
 }
 
 .brand-sub {
     font-size: 11px;
-    color: #9CA3AF;
+    color: #CBD5E1;
     letter-spacing: 1.5px;
     margin-top: 2px;
 }
 
+/* PAGE HEADINGS */
 .eyebrow {
-    color: #64748B;
+    color: #475569;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1.7px;
     margin-bottom: 7px;
 }
@@ -83,29 +130,31 @@ html, body, [class*="css"] {
 }
 
 .page-subtitle {
-    color: #64748B;
+    color: #475569;
     font-size: 14px;
+    font-weight: 500;
     margin-bottom: 25px;
 }
 
+/* KPI CARDS */
 .kpi-card {
     background: #FFFFFF;
-    border: 1px solid #E5EAF2;
+    border: 1px solid #DCE3ED;
     border-radius: 15px;
     padding: 19px;
     min-height: 125px;
-    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.055);
 }
 
 .kpi-label {
-    color: #64748B;
+    color: #475569;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.5px;
 }
 
 .kpi-value {
-    color: #111827;
+    color: #0F172A;
     font-size: 25px;
     font-weight: 800;
     margin-top: 10px;
@@ -113,11 +162,13 @@ html, body, [class*="css"] {
 }
 
 .kpi-note {
-    color: #94A3B8;
+    color: #526178;
     font-size: 11px;
+    font-weight: 500;
     margin-top: 5px;
 }
 
+/* SECTION HEADINGS */
 .section-heading {
     color: #172033;
     font-size: 18px;
@@ -127,50 +178,102 @@ html, body, [class*="css"] {
 }
 
 .section-caption {
-    color: #64748B;
+    color: #526178;
     font-size: 12px;
+    font-weight: 500;
     margin-bottom: 12px;
 }
 
+/* INSIGHT CARDS */
 .insight-card {
     background: #FFFFFF;
-    border: 1px solid #E5EAF2;
+    border: 1px solid #DCE3ED;
     border-left: 4px solid #4F46E5;
     border-radius: 10px;
     padding: 15px;
     margin-bottom: 10px;
-    color: #334155;
+    color: #263449;
     font-size: 13px;
+    line-height: 1.6;
 }
 
-div[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #E5EAF2;
-    border-radius: 13px;
-    padding: 15px;
-}
-
-div[data-testid="stMetricLabel"] {
-    color: #64748B;
-}
-
-div[data-testid="stMetricValue"] {
+.insight-card b {
     color: #111827;
 }
 
-.stButton button {
-    border-radius: 9px;
+/* STREAMLIT METRICS */
+div[data-testid="stMetric"] {
+    background: #FFFFFF;
+    border: 1px solid #DCE3ED;
+    border-radius: 13px;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #475569 !important;
+}
+
+div[data-testid="stMetricLabel"] * {
+    color: #475569 !important;
+}
+
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] * {
+    color: #111827 !important;
+    font-weight: 800;
+}
+
+div[data-testid="stMetricDelta"] {
     font-weight: 600;
 }
 
+/* DATA TABLES */
+[data-testid="stDataFrame"] {
+    border: 1px solid #DCE3ED;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* INPUTS */
+.stTextInput label,
+.stSelectbox label,
+.stMultiSelect label {
+    color: #263449 !important;
+    font-weight: 700;
+}
+
+.stTextInput input {
+    color: #172033 !important;
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1;
+}
+
+/* BUTTONS */
+.stButton button,
+.stDownloadButton button {
+    border-radius: 9px;
+    font-weight: 700;
+    border: 1px solid #CBD5E1;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    border-color: #4F46E5;
+    color: #3730A3;
+}
+
+/* FOOTER */
 .footer {
     text-align: center;
-    color: #94A3B8;
+    color: #526178;
     font-size: 11px;
+    font-weight: 600;
     padding: 25px 0 8px;
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ==========================================================
@@ -950,11 +1053,14 @@ elif page == "Monthly Sales":
         "Detailed monthly revenue summary."
     )
 
-    monthly_display = monthly.rename(
-        columns={
-            "Month Name": "Month",
-            "Sales": "Revenue (USD)"
-        }
+    monthly_display = (
+        monthly[["Month Name", "Sales"]]
+        .rename(
+            columns={
+                "Month Name": "Month",
+                "Sales": "Revenue (USD)"
+            }
+        )
     )
 
     st.dataframe(
@@ -969,7 +1075,6 @@ elif page == "Monthly Sales":
         "monthly_sales_summary.csv",
         "text/csv"
     )
-
 
 # ==========================================================
 # 14. PRODUCT ANALYSIS PAGE
