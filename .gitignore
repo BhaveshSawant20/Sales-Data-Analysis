@@ -1,0 +1,18 @@
+@'
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Exclude the older duplicate notebook
+Sales_Data_Analysis.ipynb
+
+# Exclude unnecessary duplicate dataset files
+data/Electronic-Sales-Data/.git/
+data/Electronic-Sales-Data/all_data.csv
+data/Electronic-Sales-Data/Sales Analysis.ipynb
+'@ | Set-Content .gitignore
